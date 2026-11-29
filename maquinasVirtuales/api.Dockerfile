@@ -1,4 +1,4 @@
-# T11: imagen de la API REST de SalaAbierta
+# T11: imagen de la API REST de SalaAbierta (contexto de construcción: src/backend)
 FROM node:22-alpine
 WORKDIR /app
 ENV NODE_ENV=production
