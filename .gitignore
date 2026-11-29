@@ -42,8 +42,8 @@ yarn-error.*
 example
 
 # generated native folders
-/frontend/ios
-/frontend/android
+/src/frontend/ios
+/src/frontend/android
 
 # base de datos embebida local (backend)
-backend/.data/
+src/backend/.data/

@@ -1,5 +1,5 @@
 # T11: SalaAbierta con Docker (PostgreSQL + API + web). Ver DESPLIEGUE.md
-# Uso: copiar .env.produccion.example a .env, completarlo y ejecutar  docker compose up -d --build
+# Uso (desde esta carpeta, maquinasVirtuales/): copiar .env.produccion.example a .env, completarlo y ejecutar  docker compose up -d --build
 # Para compartirlo por Internet con un túnel:  docker compose --profile tunel up -d --build
 services:
   db:
@@ -21,7 +21,9 @@ services:
     # Sin puertos publicados: la base solo es accesible desde la red interna de Docker
 
   api:
-    build: ./backend
+    build:
+      context: ../src/backend
+      dockerfile: ../../maquinasVirtuales/api.Dockerfile
     restart: unless-stopped
     depends_on:
       db:
@@ -46,8 +48,8 @@ services:
 
   web:
     build:
-      context: .
-      dockerfile: despliegue/web.Dockerfile
+      context: ..
+      dockerfile: maquinasVirtuales/web.Dockerfile
     restart: unless-stopped
     depends_on:
       - api

@@ -18,12 +18,12 @@ túnel (opcional) ──▶ web
 
 | Archivo | Para qué sirve |
 |---|---|
-| `docker-compose.yml` | Define los contenedores, los túneles opcionales y los volúmenes |
-| `backend/Dockerfile` | Imagen de la API (Node 22, usuario sin privilegios, health check) |
-| `despliegue/web.Dockerfile` | Compila la web de Expo y la sirve con Caddy |
-| `despliegue/Caddyfile` | Proxy a `/api`, cabeceras de seguridad y HTTPS automático cuando hay dominio |
-| `.env.produccion.example` | Plantilla de variables (se copia como `.env`, que nunca se sube) |
-| `frontend/eas.json` | Perfil `preview` que genera el APK |
+| `maquinasVirtuales/docker-compose.yml` | Define los contenedores, los túneles opcionales y los volúmenes |
+| `maquinasVirtuales/api.Dockerfile` | Imagen de la API (Node 22, usuario sin privilegios, health check) |
+| `maquinasVirtuales/web.Dockerfile` | Compila la web de Expo y la sirve con Caddy |
+| `maquinasVirtuales/Caddyfile` | Proxy a `/api`, cabeceras de seguridad y HTTPS automático cuando hay dominio |
+| `maquinasVirtuales/.env.produccion.example` | Plantilla de variables (se copia como `.env`, que nunca se sube) |
+| `src/frontend/eas.json` | Perfil `preview` que genera el APK |
 
 La web llama a `/api` en el mismo sitio desde el que se abrió. Por eso la misma imagen funciona en localhost, con la IP de la red, detrás de un túnel o en un servidor, sin recompilar. La base de datos no expone puertos. La API corre con `NODE_ENV=production`, por lo que exige `JWT_SECRET`.
 
@@ -38,10 +38,11 @@ La web llama a `/api` en el mismo sitio desde el que se abrió. Por eso la misma
 
 ### 2. Configurar
 
-En una terminal (PowerShell o la de VS Code), en la carpeta del proyecto:
+En una terminal (PowerShell o la de VS Code), en la carpeta del proyecto. Todos los comandos `docker compose` de esta guía se ejecutan dentro de la carpeta `maquinasVirtuales`:
 
 ```powershell
 git pull
+cd maquinasVirtuales
 copy .env.produccion.example .env
 code .env
 ```
@@ -117,8 +118,8 @@ ngrok regala **un dominio fijo** por cuenta, así que el enlace no cambia nunca.
 El APK se compila en los servidores de Expo, así que no hace falta Android Studio. Como la URL de la API queda grabada dentro del APK, necesita una dirección que no cambie: el dominio fijo de ngrok (Parte 2, opción B) o el de un servidor (Parte 4).
 
 1. Crear una cuenta gratuita en <https://expo.dev/signup>.
-2. En `frontend/eas.json`, reemplazar `https://54-12-34-56.sslip.io` por la URL fija, por ejemplo `https://algo-algo.ngrok-free.app`.
-3. En la carpeta `frontend`, ejecutar:
+2. En `src/frontend/eas.json`, reemplazar `https://54-12-34-56.sslip.io` por la URL fija, por ejemplo `https://algo-algo.ngrok-free.app`.
+3. En la carpeta `src/frontend`, ejecutar:
 
 ```bash
 npx eas-cli@latest login
@@ -207,7 +208,7 @@ echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
 
 ```bash
 git clone https://github.com/Koryyy1/SalaAbierta.git
-cd SalaAbierta
+cd SalaAbierta/maquinasVirtuales
 cp .env.produccion.example .env
 nano .env
 ```
