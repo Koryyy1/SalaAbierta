@@ -82,7 +82,7 @@ Detalle de variables de entorno, túnel HTTPS y APK en [maquinasVirtuales/DESPLI
 Además de los usuarios de demostración, la base se llena con un colegio completo de **1° a 8° Básico**: 10 cursos, unos 290 alumnos con sus apoderados, 11 profesores, 60 días hábiles de asistencia, unas 6.400 notas, anotaciones, horarios y anuncios del muro con confirmaciones de lectura. Así la app y las pruebas de rendimiento trabajan con un volumen realista.
 
 * Los nombres se generan combinando nombres y apellidos comunes con una semilla fija ([`src/backend/db/datos-sinteticos.js`](src/backend/db/datos-sinteticos.js)): no corresponden a personas reales y siempre son los mismos.
-* Los usuarios sintéticos usan correos `@sintetico.salaabierta.cl` y las mismas contraseñas de demostración (`profesor123` / `apoderado123`).
+* Los usuarios sintéticos usan correos `nombre.apellido@salaabierta.cl` (por ejemplo, `gonzalo.herrera@salaabierta.cl`, profesor jefe de 1° Básico A) y las mismas contraseñas de demostración (`profesor123` / `apoderado123`).
 * Los cursos de la demostración (5° Básico A y 6° Básico B) también reciben alumnos, así la profesora Marcela Soto pasa lista a un curso completo. Los pupilos de los apoderados de demostración no cambian.
 * Se desactivan con `DATOS_SINTETICOS=0`. Las pruebas automáticas usan solo los datos de demostración, salvo las de rendimiento.
 

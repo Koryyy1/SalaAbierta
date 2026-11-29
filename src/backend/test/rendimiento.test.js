@@ -12,6 +12,7 @@ const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { pool, request, app, token, api, fecha } = require('./helpers');
+const { CORREOS_DEMO } = require('../db/datos-sinteticos');
 
 const REPETICIONES = 30;
 const resultados = [];
@@ -22,7 +23,8 @@ before(async () => {
     await pool.ready;
     [profesor, apoderado, admin] = await Promise.all([token('profesor'), token('apoderado'), token('admin')]);
     const { rows } = await pool.query(
-        "SELECT u.email, aa.alumno_id FROM usuarios u JOIN apoderado_alumno aa ON aa.usuario_id = u.id WHERE u.email LIKE '%@sintetico.salaabierta.cl' ORDER BY u.id LIMIT 1"
+        'SELECT u.email, aa.alumno_id FROM usuarios u JOIN apoderado_alumno aa ON aa.usuario_id = u.id WHERE u.email <> ALL($1::text[]) ORDER BY u.id LIMIT 1',
+        [CORREOS_DEMO]
     );
     const login = await request(app).post('/api/auth/login').send({ email: rows[0].email, password: 'apoderado123' });
     apoderadoSintetico = login.body.token;
@@ -71,9 +73,11 @@ test('los datos sintéticos representan un colegio completo', async () => {
     assert.ok((await contar('alumnos')) >= 250);
     assert.ok((await contar('asistencia')) >= 15000);
     assert.ok((await contar('calificaciones')) >= 5000);
-    // Ningún correo sintético coincide con los de demostración
-    const { rows } = await pool.query("SELECT count(*)::int AS n FROM usuarios WHERE email LIKE '%@salaabierta.cl'");
+    // Los usuarios de demostración siguen siendo únicos y todos los correos usan el dominio del colegio
+    const { rows } = await pool.query('SELECT count(*)::int AS n FROM usuarios WHERE email = ANY($1::text[])', [CORREOS_DEMO]);
     assert.equal(rows[0].n, 4);
+    const { rows: otros } = await pool.query("SELECT count(*)::int AS n FROM usuarios WHERE email NOT LIKE '%@salaabierta.cl' OR email LIKE '%sintetico%'");
+    assert.equal(otros[0].n, 0);
 });
 
 test('inicio de sesión (incluye bcrypt, lento a propósito)', (t) =>

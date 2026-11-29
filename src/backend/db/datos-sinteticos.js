@@ -9,7 +9,10 @@
 const bcrypt = require('bcryptjs');
 
 const SEMILLA = 20261129;
-const DOMINIO = 'sintetico.salaabierta.cl';
+const DOMINIO = 'salaabierta.cl';
+const DOMINIO_ANTERIOR = 'sintetico.salaabierta.cl';
+// Correos de los usuarios de demostración: los sintéticos nunca los repiten
+const CORREOS_DEMO = ['profesor', 'apoderado', 'apoderado2', 'admin'].map((u) => `${u}@${DOMINIO}`);
 const DIAS_HABILES = 60; // unas 12 semanas de clases
 const EVALUACIONES_POR_ASIGNATURA = 4;
 
@@ -149,6 +152,10 @@ const BLOQUES = [
 ];
 
 async function cargarDatosSinteticos(db) {
+    // Bases creadas con la primera versión usaban correos @sintetico.salaabierta.cl: pasan al dominio del colegio
+    await db.query(
+        `UPDATE usuarios SET email = replace(email, '@${DOMINIO_ANTERIOR}', '@${DOMINIO}') WHERE email LIKE '%@${DOMINIO_ANTERIOR}'`
+    );
     // Ya cargados (por ejemplo, al reiniciar la API): no se repiten
     const { rows: hay } = await db.query('SELECT 1 FROM cursos WHERE nombre = $1', [CURSOS_NUEVOS[0]]);
     if (hay.length) return false;
@@ -162,7 +169,7 @@ async function cargarDatosSinteticos(db) {
     // Misma contraseña que los usuarios de demostración; se calcula una sola vez porque bcrypt es lento a propósito
     const claveProfesor = bcrypt.hashSync('profesor123', 10);
     const claveApoderado = bcrypt.hashSync('apoderado123', 10);
-    const emails = new Set();
+    const emails = new Set(CORREOS_DEMO);
     const correo = (nombre, apellido) => {
         const base = `${quitarTildes(nombre)}.${quitarTildes(apellido)}`;
         let email = `${base}@${DOMINIO}`;
@@ -321,4 +328,4 @@ function activados() {
     return process.env.NODE_ENV !== 'test';
 }
 
-module.exports = { cargarDatosSinteticos, activados, generador, diasHabiles };
+module.exports = { cargarDatosSinteticos, activados, generador, diasHabiles, CORREOS_DEMO };
