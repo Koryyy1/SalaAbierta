@@ -1,4 +1,5 @@
 const bcrypt = require('bcryptjs');
+const sinteticos = require('./datos-sinteticos');
 
 const ROLES = ['Profesor', 'Apoderado', 'Administrador'];
 const ASIGNATURAS = ['Matemática', 'Lenguaje', 'Ciencias', 'Historia', 'Inglés', 'Artes Visuales', 'Educación Física', 'Música', 'Tecnología', 'Orientación'];
@@ -84,7 +85,7 @@ function diasAtras(n) {
     return d.toISOString().slice(0, 10);
 }
 
-// Datos sintéticos (mock data) para demostrar el PMV. Solo se cargan si no hay usuarios.
+// Datos de demostración (usuarios de prueba y sus pupilos). Solo se cargan si no hay usuarios.
 module.exports = async function seed(db) {
     for (const nombre of ROLES) {
         await db.query(
@@ -102,7 +103,8 @@ module.exports = async function seed(db) {
         // Bases creadas antes: el usuario de demostración de la dirección pasa a tener nombre de persona
         await db.query("UPDATE usuarios SET nombre = 'Patricia Vidal' WHERE email = 'admin@salaabierta.cl' AND nombre = 'Administrador'");
         await asignarAsignaturasDemo(db);
-        return cargarHorarioDemo(db);
+        await cargarHorarioDemo(db);
+        return cargarSinteticos(db);
     }
 
     const rolId = async (nombre) => (await db.query('SELECT id FROM roles WHERE nombre = $1', [nombre])).rows[0].id;
@@ -190,4 +192,14 @@ module.exports = async function seed(db) {
 
     await asignarAsignaturasDemo(db);
     await cargarHorarioDemo(db);
+    await cargarSinteticos(db);
 };
+
+// Colegio completo con datos sintéticos (ver datos-sinteticos.js). También se agrega a bases ya creadas.
+async function cargarSinteticos(db) {
+    if (!sinteticos.activados()) return;
+    const inicio = Date.now();
+    if (await sinteticos.cargarDatosSinteticos(db) && process.env.NODE_ENV !== 'test') {
+        console.log(`🏫 Datos sintéticos cargados en ${((Date.now() - inicio) / 1000).toFixed(1)} s`);
+    }
+}

@@ -43,6 +43,8 @@ services:
       JWT_SECRET: ${JWT_SECRET:?Falta JWT_SECRET en .env}
       # La web se sirve desde el mismo sitio que la API, así que CORS solo hace falta para otros orígenes
       CORS_ORIGINS: ${CORS_ORIGINS:-}
+      # Colegio completo con datos sintéticos (1° a 8° Básico); 0 = solo los usuarios de demostración
+      DATOS_SINTETICOS: ${DATOS_SINTETICOS:-1}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
 

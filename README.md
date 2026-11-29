@@ -20,7 +20,7 @@ SalaAbierta/
 │       ├── middleware/       Autenticación JWT, control de roles (RBAC) y límite de intentos
 │       ├── services/         Auditoría, alertas, horario y agente IA (Sali)
 │       ├── config/           Conexión a la base de datos
-│       ├── db/               Esquema SQL (19 tablas) y datos de demostración
+│       ├── db/               Esquema SQL (19 tablas), datos de demostración y datos sintéticos
 │       └── test/             Pruebas automatizadas de la API
 ├── maquinasVirtuales/  Configuración de Docker
 │   ├── docker-compose.yml        Base de datos, API y web en contenedores
@@ -78,6 +78,14 @@ Detalle de variables de entorno, túnel HTTPS y APK en [maquinasVirtuales/DESPLI
 | Apoderado (2 pupilos) | apoderado2@salaabierta.cl | apoderado123 |
 | Dirección: Patricia Vidal (rol Administrador: resumen del colegio, auditoría, umbrales y verificación de certificados) | admin@salaabierta.cl | admin123 |
 
+### Datos sintéticos
+Además de los usuarios de demostración, la base se llena con un colegio completo de **1° a 8° Básico**: 10 cursos, unos 290 alumnos con sus apoderados, 11 profesores, 60 días hábiles de asistencia, unas 6.400 notas, anotaciones, horarios y anuncios del muro con confirmaciones de lectura. Así la app y las pruebas de rendimiento trabajan con un volumen realista.
+
+* Los nombres se generan combinando nombres y apellidos comunes con una semilla fija ([`src/backend/db/datos-sinteticos.js`](src/backend/db/datos-sinteticos.js)): no corresponden a personas reales y siempre son los mismos.
+* Los usuarios sintéticos usan correos `@sintetico.salaabierta.cl` y las mismas contraseñas de demostración (`profesor123` / `apoderado123`).
+* Los cursos de la demostración (5° Básico A y 6° Básico B) también reciben alumnos, así la profesora Marcela Soto pasa lista a un curso completo. Los pupilos de los apoderados de demostración no cambian.
+* Se desactivan con `DATOS_SINTETICOS=0`. Las pruebas automáticas usan solo los datos de demostración, salvo las de rendimiento.
+
 ### Alcance implementado
 * **Épica 001 – Gestión académica:** el profesor pasa asistencia, registra y edita notas y anotaciones; todo cambio queda en la tabla `auditoria` (`GET /api/auditoria`, rol Administrador).
 * **Épica 002 – Muro:** el profesor publica anuncios; el apoderado ve solo los datos de sus pupilos, lee el muro, confirma recepción y comenta; el profesor ve quiénes confirmaron cada anuncio y cuántos faltan.
@@ -97,7 +105,8 @@ Detalle de variables de entorno, túnel HTTPS y APK en [maquinasVirtuales/DESPLI
 ```bash
 cd src/backend
 npm run lint   # ESLint
-npm test       # 73 pruebas de la API sobre una base de datos en memoria
+npm test                  # 86 pruebas: unitarias, integración, seguridad y rendimiento
+npm run test:rendimiento  # solo las de rendimiento (colegio completo con datos sintéticos)
 ```
 GitHub Actions ejecuta ambos, más la revisión de tipos del frontend y una prueba de humo con Docker, en cada push y Pull Request.
 
