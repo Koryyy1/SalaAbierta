@@ -8,7 +8,7 @@ SalaAbierta es una aplicación móvil diseñada para optimizar y transparentar l
 ```text
 SalaAbierta/
 ├── Fase 1/     Evidencias Grupales / Evidencias Individuales
-├── Fase 2/     Evidencias Grupales / Evidencias Individuales / Evidencias Proyecto (version Agil): documentos ágiles, actas y videos
+├── Fase 2/     Evidencias Grupales / Evidencias Individuales / Evidencias Proyecto: documentos ágiles, presentación, actas y videos
 ├── Fase 3/     Evidencias Grupales (presentación de la defensa) / Evidencias Individuales
 ├── src/        Código fuente
 │   ├── frontend/   App móvil/web (Expo + React Native, TypeScript)
