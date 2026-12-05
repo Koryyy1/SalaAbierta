@@ -179,7 +179,6 @@ SalaAbierta/
 | [Semana 9](Fase%202/Evidencias%20Proyecto/Acta_De_Avance_Semana_9/) | Acta y video de evidencia |
 | [Semana 11](Fase%202/Evidencias%20Proyecto/Acta_De_Avance_Semana_11/) | Acta y video de evidencia |
 | [Semana 13](Fase%202/Evidencias%20Proyecto/Acta_De_Avance_Semana_13/) | Acta y video de evidencia |
-| [Semana 15](Fase%202/Evidencias%20Proyecto/Acta_De_Avance_Semana_15/) | Acta de cierre |
 
 **Evidencias grupales e individuales:**
 
@@ -342,7 +341,7 @@ Authorization: Bearer <token>
 El proyecto se desarrolló con **Scrum** en 10 sprints semanales, organizados en 5 fases.
 
 - Cada historia se trabajó en una rama propia y se integró a `main` mediante un Pull Request revisado por el otro integrante y validado por la integración continua.
-- Las retrospectivas quedaron registradas en las actas de control de avance de las semanas 7, 9, 11, 13 y 15, firmadas por el docente.
+- Las retrospectivas quedaron registradas en las actas de control de avance de las semanas 7, 9, 11 y 13, firmadas por el docente.
 
 ## 👩‍💻 Equipo
 
